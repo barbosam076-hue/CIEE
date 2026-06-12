@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CryptoFuture | Criptomoedas e o Futuro do Dinheiro</title>
+    <meta name="description" content="Conteúdo educativo sobre criptomoedas, blockchain e o futuro do dinheiro. Entenda como as moedas digitais transformam a economia mundial.">
+    <!-- Fontes modernas e ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0a0c12 0%, #10131c 100%);
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Fundo com textura sutil */
+        .bg-noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header / Navegação */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(79, 114, 255, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #8b9bff;
+            display: block;
+            letter-spacing: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5f0;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #a78bfa;
+            border-bottom: 2px solid #a78bfa;
+            padding-bottom: 4px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #f0f3ff, #b9c6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .sub {
+            font-size: 1.25rem;
+            color: #94a3d8;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.15);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #93c5fd;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Grid de cards */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.5rem;
+            background: linear-gradient(135deg, #e0e7ff, #a5b4fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: rgba(18, 22, 36, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            border: 1px solid rgba(71, 85, 140, 0.4);
+            padding: 1.8rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #5b6ee1;
+            background: rgba(25, 30, 50, 0.85);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: #b9c7e6;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Seção destaque Futuro do Dinheiro */
+        .future-block {
+            background: linear-gradient(120deg, rgba(15, 25, 50, 0.8), rgba(5, 10, 25, 0.9));
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid #2d3a6e;
+            backdrop-filter: blur(4px);
+        }
+
+        .future-block h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #c4b5fd;
+            margin-bottom: 1rem;
+        }
+
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .col ul {
+            list-style: none;
+        }
+
+        .col li {
+            margin: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .col li i {
+            color: #2dd4bf;
+            font-size: 1.2rem;
+            width: 1.5rem;
+        }
+
+        /* Transações e cripto extras */
+        .highlight {
+            background: rgba(96, 165, 250, 0.1);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(71, 85, 140, 0.5);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7e8bb6;
+        }
+
+        .disclaimer {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 2rem;
+            border-left: 3px solid #f97316;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 1.2rem;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        a {
+            color: inherit;
+        }
+        .btn-glow {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            border-radius: 30px;
+            font-weight: 500;
+            transition: 0.2s;
+            border: none;
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .btn-glow:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+        }
+    </style>
+</head>
+<body>
+<div class="bg-noise"></div>
+<div class="container">
+    <!-- Navegação -->
+    <div class="navbar">
+        <div class="logo">
+            <h1>CryptoFuture</h1>
+            <span>O futuro do valor digital</span>
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Início</a>
+            <a href="#cripto">O que são cripto?</a>
+            <a href="#transacoes">Transações & Blockchain</a>
+            <a href="#futuro">Futuro do Dinheiro</a>
+        </div>
+    </div>
+
+    <!-- Hero / Início -->
+    <section id="inicio">
+        <div class="hero">
+            <div class="badge">
+                <i class="fas fa-coins" style="margin-right: 6px;"></i> Economia descentralizada
+            </div>
+            <h2>Criptomoedas e o <br> Futuro do Dinheiro</h2>
+            <p class="sub">Como as moedas digitais e as novas tecnologias financeiras estão transformando a economia mundial — autonomia, transparência e inovação sem fronteiras.</p>
+            <a href="#cripto" class="btn-glow"><i class="fas fa-arrow-down"></i> Explorar conceitos</a>
+        </div>
+    </section>
+
+    <!-- Seção: O que são criptomoedas? -->
+    <section id="cripto">
+        <div class="section-title">
+            <i class="fas fa-bitcoin" style="margin-right: 12px;"></i> O que são criptomoedas?
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <i class="fab fa-btc"></i>
+                <h3>Moeda digital nativa</h3>
+                <p>Criptomoedas são ativos digitais que utilizam criptografia para garantir transações seguras, controlar a criação de novas unidades e verificar transferências, sem depender de bancos centrais.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-link"></i>
+                <h3>Tecnologia Blockchain</h3>
+                <p>Um livro-razão distribuído e imutável onde cada transação é registrada em blocos encadeados. Descentralização, transparência e resistência à censura são pilares fundamentais.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Segurança & Soberania</h3>
+                <p>Através de chaves públicas e privadas, o usuário tem controle total sobre seus fundos. Sem intermediários, as transferências ocorrem de peer-to-peer em minutos ou segundos.</p>
+            </div>
+        </div>
+        <div class="highlight">
+            <i class="fas fa-gem" style="color: #facc15;"></i> <strong>Principais exemplos:</strong> Bitcoin (reserva de valor), Ethereum (smart contracts), Solana (alta velocidade) e stablecoins atreladas a moedas fiduciárias.
+        </div>
+    </section>
+
+    <!-- Seção: Transações e Inovação -->
+    <section id="transacoes">
+        <div class="section-title">
+            <i class="fas fa-exchange-alt"></i> Transações e o ecossistema DeFi
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <i class="fas fa-bolt"></i>
+                <h3>Velocidade global</h3>
+                <p>Transações transfronteiriças em segundos, custos reduzidos comparados a sistemas bancários tradicionais. Envios internacionais se tornam tão simples quanto enviar um e-mail.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Finanças Descentralizadas (DeFi)</h3>
+                <p>Empréstimos, staking, yield farming e exchanges descentralizadas (DEXs) sem necessidade de bancos. Smart contracts automatizam acordos financeiros com transparência total.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Web3 & Pagamentos do Amanhã</h3>
+                <p>Carteiras digitais e pagamentos com criptomoedas estão se integrando a lojas físicas e virtuais. NFTs, tokens e identidade digital convergem para uma economia tokenizada.</p>
+            </div>
+        </div>
+        <div class="future-block" style="margin-top: 0.5rem;">
+            <i class="fas fa-globe" style="font-size: 2rem; color: #38bdf8;"></i>
+            <h3 style="margin-top: 0.5rem;">⚡ Transações sem fronteiras</h3>
+            <p>O mundo está caminhando para um sistema onde o valor trafega tão livremente quanto a informação. Com a Lightning Network (Bitcoin), rollups em Ethereum e novas blockchains de alta vazão, transações instantâneas e de baixo custo deixarão de ser exceção — serão o padrão.</p>
+        </div>
+    </section>
+
+    <!-- Seção: O Futuro do Dinheiro (conteúdo central) -->
+    <section id="futuro">
+        <div class="section-title">
+            <i class="fas fa-chart-simple"></i> O Futuro do Dinheiro: Transformação Digital
+        </div>
+        <div class="future-block">
+            <h3><i class="fas fa-brain"></i> Como as moedas digitais estão remodelando a economia mundial</h3>
+            <div class="two-columns">
+                <div class="col">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>Desintermediação financeira:</strong> Redução de taxas e eliminação de barreiras burocráticas.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Inclusão global:</strong> Mais de 1,4 bilhão de pessoas sem banco podem acessar serviços financeiros via cripto.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Moedas digitais de bancos centrais (CBDCs):</strong> Governos exploram versões digitais de moedas fiduciárias para modernizar sistemas.</li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>Contratos inteligentes:</strong> Automatização de seguros, aluguéis e propriedade intelectual.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Tokenização de ativos:</strong> Imóveis, ações e obras de arte podem ser fracionados e negociados 24/7.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Economia programável:</strong> Dinheiro com regras embutidas para incentivar comportamentos ou garantir destinação de fundos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; margin: 1rem 0 1.5rem;">
+            <div style="flex:1; background: rgba(0,0,0,0.3); border-radius: 1.5rem; padding: 1.5rem;">
+                <i class="fas fa-landmark" style="font-size: 2rem; color: #facc15;"></i>
+                <h4 style="margin: 0.8rem 0 0.5rem;">Do dinheiro físico ao programável</h4>
+                <p style="font-size: 0.9rem;">O dinheiro como conhecemos evolui: do escambo, metais preciosos, papel-moeda, cartões e agora ativos nativamente digitais. O futuro aponta para sistemas híbridos onde criptomoedas e moedas tradicionais coexistem.</p>
+            </div>
+            <div style="flex:1; background: rgba(0,0,0,0.3); border-radius: 1.5rem; padding: 1.5rem;">
+                <i class="fas fa-charging-station" style="font-size: 2rem; color: #34d399;"></i>
+                <h4 style="margin: 0.8rem 0 0.5rem;">Web3 e autonomia financeira</h4>
+                <p style="font-size: 0.9rem;">Com identidade auto-soberana e carteiras descentralizadas, você controla seus dados e ativos. O dinheiro do futuro será nativo da internet, resistente à censura e acessível a todos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo adicional sobre tecnologias financeiras emergentes -->
+    <div class="section-title">
+        <i class="fas fa-microchip"></i> Tecnologias que impulsionam a revolução
+    </div>
+    <div class="cards-grid">
+        <div class="card">
+            <i class="fas fa-cubes"></i>
+            <h3>Blockchain Layer 2</h3>
+            <p>Soluções como rollups, sidechains e canais de pagamento aumentam a escalabilidade, reduzindo taxas e tempo de confirmação, tornando criptomoedas viáveis para micropagamentos.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-vr-cardboard"></i>
+            <h3>Metaverso & Economia Imersiva</h3>
+            <p>Terrenos virtuais, avatares e comércio dentro de mundos digitais utilizam criptomoedas como base econômica. Interoperabilidade entre jogos e plataformas será padrão.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-fingerprint"></i>
+            <h3>Identidade digital & ZK-proofs</h3>
+            <p>Provas de conhecimento zero permitem verificar informações sem revelar dados pessoais. Isso revoluciona KYC, votação e privacidade financeira.</p>
+        </div>
+    </div>
+
+    <!-- Visão geral e citação inspiradora -->
+    <div class="future-block" style="text-align: center;">
+        <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.6;"></i>
+        <p style="font-size: 1.2rem; font-style: italic; max-width: 800px; margin: 1rem auto;">"A transformação do dinheiro não é apenas tecnológica, mas filosófica: a descentralização devolve o poder às pessoas, redefinindo confiança, escassez e valor na era digital."</p>
+        <p>— CryptoFuture Education</p>
+    </div>
+
+    <!-- Rodapé e aviso educativo -->
+    <div class="footer">
+        <div class="disclaimer">
+            <i class="fas fa-exclamation-triangle"></i> CryptoFuture — Conteúdo educativo. Não constitui recomendação de investimento. As criptomoedas envolvem riscos de volatilidade e perda de capital. Sempre pesquise e entenda os ativos antes de qualquer decisão financeira.
+        </div>
+        <p style="margin-top: 1.5rem;">
+            <i class="far fa-copyright"></i> 2025 CryptoFuture · Explorando o futuro do dinheiro e inovação descentralizada.  
+            <br>Referências: Blockchain, DeFi, Web3 e economia tokenizada.
+        </p>
+        <div style="margin-top: 1rem; font-size: 0.75rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <span><i class="fab fa-bitcoin"></i> Bitcoin</span>
+            <span><i class="fab fa-ethereum"></i> Ethereum</span>
+            <span><i class="fas fa-coins"></i> Stablecoins</span>
+            <span><i class="fas fa-chart-network"></i> Redes Layer2</span>
+        </div>
+    </div>
+</div>
+<!-- Pequeno script para suavizar navegação interna (âncoras) -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+    // ajuste para hover e pequena interação
+    console.log("CryptoFuture - Educação financeira digital");
+</script>
+</body>
+</html>
+```
